@@ -63,6 +63,13 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Executar testes unitários
+        run: npm test -- --ci --forceExit
+        env:
+          JWT_SECRET: test-secret-for-ci
+          JWT_EXPIRES_IN: 24h
+          NODE_ENV: test
+
       - name: Subir backend e validar health
         run: |
           node src/index.js &
